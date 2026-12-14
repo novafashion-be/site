@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duurzaam verpakkingsbeleid Nova Fashion</title>
+<meta name="claude:search" content="Interne website (schoolproject, fictief bedrijf) voor medewerkers van Nova Fashion over het nieuwe duurzame verpakkingsbeleid. Legt uit waarom het beleid er komt, welke vier maatregelen gelden, wat medewerkers moeten doen en wat het doel is. Strak, rustig ontwerp met een blauw vlak, een getekende kartonnen doos op maat en een kraftkleurige band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Kleurkeuze
+  - Wit / bijna-zwart (#17150f): neutrale basis, maximaal leesbaar (contrast 18:1).
+  - Kraft (#cda97a): de kleur van gerecycleerd karton zelf, het onderwerp van het beleid. Steunkleur voor één band.
+  - Stempelblauw (#1d3bb8): verwijst naar inkt op verzenddozen. Enige accentkleur. Wit op blauw 8,9:1, blauw op wit 8,9:1.
+  Geen groen: dat cliché past bij "natuur", niet bij verpakking.
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#13120f);
+  --ink:light-dark(#17150f,#f2ece2);
+  --soft:light-dark(#57524a,#b9b1a4);
+  --rule:light-dark(#e4ded4,#2e2a24);
+  --kraft:light-dark(#cda97a,#3a2d1e);
+  --kraft-ink:light-dark(#17150f,#f2ece2);
+  --blue:light-dark(#1d3bb8,#9fb0ff);
+  --panel:light-dark(#1d3bb8,#1a2a78);
+  --on-panel:#ffffff;
+  --w:1240px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",Inter,sans-serif;font-stretch:112%;font-weight:750;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,3.7vw,52px);overflow-wrap:break-word}
+h2,h3{overflow-wrap:break-word}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:clamp(19px,1.8vw,22px);line-height:1.2;font-weight:700}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--w);margin-inline:auto}
+.band{padding-block:clamp(40px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:20}
+.skip:focus{left:16px}
+
+/* Kop */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:none}
+.brand{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap;letter-spacing:.01em}
+.brand span{font-weight:500;color:var(--soft)}
+nav.scroll{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.scroll::-webkit-scrollbar{display:none}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;font-size:15px;color:var(--soft);border-radius:4px}
+nav a:hover{color:var(--ink);background:var(--rule)}
+@media(max-width:640px){header .wrap{flex-wrap:wrap;gap:0;padding-top:8px}nav.scroll{margin-left:-12px;width:calc(100% + 12px)}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.hero .txt{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,calc((100vw - var(--w))/2));padding-right:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.tag{font-size:clamp(16px,1.4vw,18px);font-weight:600;color:var(--blue)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:34em}
+.todo{display:grid;gap:12px;margin:8px 0 0;padding:24px 0 0;border-top:1px solid var(--rule);list-style:none;max-width:34em}
+.todo li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-weight:500}
+.todo svg{margin-top:2px}
+.art{background:var(--panel);color:var(--on-panel);display:flex;align-items:center;justify-content:center;padding:clamp(24px,4vw,56px)}
+.art svg{width:100%;max-width:560px;height:auto;display:block}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(32px,6.4vw,52px)}.art{order:-1;padding:24px 16px}.art svg{max-width:440px}}
+
+/* Kerncijfer */
+.fig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.big{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800;font-size:clamp(64px,11vw,148px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fig .cap{display:grid;gap:12px;padding-bottom:8px;max-width:36em}
+.fig .cap strong{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.35}
+.fig .cap p{color:var(--soft)}
+@media(max-width:720px){.fig{grid-template-columns:1fr;gap:16px}.big{font-size:min(14.5vw,104px)}}
+
+/* Secties */
+.sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);border-top:1px solid var(--rule);padding-top:clamp(32px,4vw,48px)}
+.sec .k,.goal .k{display:block;font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.3;color:var(--blue);margin-bottom:16px}
+@media(max-width:820px){.sec{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.why div{display:grid;gap:12px;align-content:start}
+.why p,.measures p,.role p{color:var(--soft);max-width:36em}
+@media(max-width:600px){.why{grid-template-columns:1fr}}
+.intro{font-size:clamp(17px,1.5vw,19px);max-width:36em;margin-bottom:clamp(24px,3vw,40px)}
+
+.measures{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+.measures li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:28px 24px 28px 0;border-bottom:1px solid var(--rule)}
+.measures li:nth-child(odd){border-right:1px solid var(--rule)}
+.measures li:nth-child(even){padding-left:24px}
+.measures .ic{width:56px;height:56px;color:var(--blue)}
+.measures div{display:grid;gap:6px;align-content:start}
+@media(max-width:600px){.measures{grid-template-columns:1fr}.measures li,.measures li:nth-child(even),.measures li:nth-child(odd){border-right:0;padding:24px 0}}
+.result{margin-top:clamp(24px,3vw,40px);font-weight:600;font-size:clamp(17px,1.5vw,19px);max-width:36em}
+
+.role{display:grid;gap:clamp(32px,4vw,48px)}
+.role .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.role .row div{display:grid;gap:12px}
+.role figure{margin:0;background:light-dark(#f5f1ea,#1c1a16);border-radius:6px;padding:16px}
+.role figure svg{width:100%;height:auto;display:block}
+.role figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:700px){.role .row{grid-template-columns:1fr}}
+.bins{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;list-style:none;padding:0}
+.bins li{font-size:14px;font-weight:500;padding:6px 12px;border:1px solid var(--rule);border-radius:999px}
+
+/* Doel */
+.goal{background:var(--kraft);color:var(--kraft-ink)}
+.goal .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.goal .k{color:inherit}
+.goal p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:34em}
+.goal p+p{margin-top:16px}
+@media(max-width:820px){.goal .wrap{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:14px;color:var(--soft)}
+footer .band{padding-block:28px}
+footer .note{flex-basis:100%;padding-top:12px;border-top:1px solid var(--rule);margin-top:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">NOVA <span>Fashion</span></a>
+    <nav class="scroll" aria-label="Secties">
+      <a href="#waarom">Waarom</a>
+      <a href="#wat">Wat verandert</a>
+      <a href="#jouw-rol">Jouw rol</a>
+      <a href="#doel">Doel</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+  <section class="hero" id="top" aria-labelledby="t">
+    <div class="txt">
+      <p class="tag">Voor onze medewerkers · vanaf volgend kwartaal</p>
+      <h1 id="t">Ons nieuwe duurzame verpakkingsbeleid</h1>
+      <p class="lead">Vanaf volgend kwartaal verpakt Nova Fashion anders: meer gerecycleerd karton, minder plastic, dozen op maat en minder opvulmateriaal. Zo verkleinen we samen onze ecologische voetafdruk.</p>
+      <ul class="todo" aria-label="Wat er van jou verwacht wordt">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Kies bij elke bestelling het juiste verpakkingsformaat.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Sorteer afval, te allen tijde.</li>
+      </ul>
+    </div>
+
+    <div class="art">
+      <svg viewBox="0 0 480 400" role="img" aria-labelledby="art-t">
+        <title id="art-t">Een kartonnen doos op maat, kleiner dan de oude, te grote standaarddoos die er gestippeld omheen staat.</title>
+        <!-- oude, te grote doos (gestippeld) -->
+        <g fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="6 6" stroke-linejoin="round">
+          <path d="M240 350 L430.5 240 L430.5 90 L291.9 10 L101.4 120 L101.4 270 Z"/>
+          <path d="M240 350 L240 200 L430.5 90 M240 200 L101.4 120"/>
+        </g>
+        <!-- schaduw (licht van links) -->
+        <path d="M240 330 L369.9 255 L428 268 L298 343 Z" fill="#000" fill-opacity=".22"/>
+        <!-- doos op maat -->
+        <path d="M240 330 L144.7 275 L144.7 185 L240 240 Z" fill="#d6b385"/>
+        <path d="M240 330 L369.9 255 L369.9 165 L240 240 Z" fill="#b48857"/>
+        <path d="M240 240 L369.9 165 L274.6 110 L144.7 185 Z" fill="#ead2ae"/>
+        <!-- lichtrand -->
+        <path d="M144.7 185 L240 240 L369.9 165" fill="none" stroke="#f7e8cf" stroke-width="1.5"/>
+        <!-- naad van de flappen -->
+        <path d="M192.35 212.5 L322.25 137.5" stroke="#c9a476" stroke-width="1.2"/>
+        <!-- plakband -->
+        <path d="M182.8 207 L312.7 132 L331.8 143 L201.9 218 Z" fill="#c29a6a" fill-opacity=".75"/>
+        <path d="M182.8 207 L201.9 218 L201.9 250 L182.8 239 Z" fill="#b08455" fill-opacity=".8"/>
+        <!-- etiket -->
+        <g transform="matrix(.866 -.5 0 1 240 330)">
+          <rect x="34" y="-68" width="82" height="44" fill="#ffffff"/>
+          <rect x="34" y="-68" width="82" height="9" fill="#1d3bb8"/>
+          <text x="40" y="-48" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" fill="#17150f">Gerecycleerd</text>
+          <text x="40" y="-38" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" fill="#17150f">karton</text>
+          <path d="M40 -31 H104" stroke="#17150f" stroke-width="1"/>
+        </g>
+        <!-- labels -->
+        <g font-family="Inter,sans-serif" font-size="13" font-weight="500" fill="#ffffff">
+          <path d="M101.4 120 L60 70" stroke="#fff" stroke-opacity=".7"/>
+          <circle cx="101.4" cy="120" r="3" fill="#fff"/>
+          <text x="12" y="50">Te groot: meer karton</text>
+          <text x="12" y="66">en opvulmateriaal</text>
+          <path d="M335 268 V364" stroke="#fff" stroke-opacity=".7"/>
+          <circle cx="335" cy="268" r="3" fill="#fff"/>
+          <text x="335" y="384" font-weight="700" text-anchor="middle">Op maat: minder materiaal</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Kerncijfer">
+    <div class="wrap fig">
+      <p class="big">500.000+</p>
+      <div class="cap">
+        <strong>bestellingen verwerkte Nova Fashion vorig jaar.</strong>
+        <p>Daarom hebben zelfs de kleinste besparingen per verzending een grote impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="waarom" aria-labelledby="h-waarom">
+    <div class="wrap sec">
+      <div>
+        <span class="k">Waarom</span>
+        <h2 id="h-waarom">Duurzaamheid wordt steeds belangrijker</h2>
+      </div>
+      <div class="why">
+        <div>
+          <h3>Klanten verwachten het</h3>
+          <p>Klanten verwachten steeds vaker dat bedrijven verantwoordelijkheid nemen voor hun impact op het milieu.</p>
+        </div>
+        <div>
+          <h3>De modesector beweegt mee</h3>
+          <p>Ook binnen de modesector groeit de aandacht voor duurzame verpakkingsoplossingen aanzienlijk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="wat" aria-labelledby="h-wat">
+    <div class="wrap sec">
+      <div>
+        <span class="k">Wat verandert</span>
+        <h2 id="h-wat">Vier aanpassingen in hoe we verpakken</h2>
+      </div>
+      <div>
+        <p class="intro">Vanaf volgend kwartaal passen we ons verpakkingsbeleid aan om onze ecologische voetafdruk fors te verkleinen.</p>
+        <ul class="measures">
+          <li>
+            <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 20l20-10 20 10v20L28 50 8 40z"/><path d="M8 20l20 10 20-10M28 30v20"/><path d="M22 39a6 6 0 0 1 10-4l2 2m0-5v5h-5"/></svg>
+            <div><h3>Meer gerecycleerd karton</h3><p>We gebruiken meer gerecycleerd karton voor onze verzenddozen.</p></div>
+          </li>
+          <li>
+            <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h20l-2 6H20z"/><path d="M20 16c-4 4-6 8-6 14v16h28V30c0-6-2-10-6-14"/><path d="M8 48L48 8"/></svg>
+            <div><h3>Minder plastic</h3><p>We verminderen het gebruik van plastic in onze verpakkingen.</p></div>
+          </li>
+          <li>
+            <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="18" width="32" height="26"/><path d="M12 10v4M44 10v4M12 12h32"/><path d="M20 30l4 4 8-8"/></svg>
+            <div><h3>Verpakkingen op maat</h3><p>We kiezen voor verpakkingen die passen bij wat erin gaat.</p></div>
+          </li>
+          <li>
+            <svg class="ic" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 18h40v28H8z"/><path d="M14 34c4-4 8 4 12 0s8 4 12 0"/><path d="M22 10h12"/></svg>
+            <div><h3>Minder opvulmateriaal</h3><p>We gebruiken minder opvulmateriaal per pakket.</p></div>
+          </li>
+        </ul>
+        <p class="result">Samen zorgen deze maatregelen ervoor dat we het overbodige verpakkingsafval per verzending stevig verminderen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="jouw-rol" aria-labelledby="h-rol">
+    <div class="wrap sec">
+      <div>
+        <span class="k">Wat betekent dit voor jou?</span>
+        <h2 id="h-rol">Twee dingen doe je vanaf nu altijd</h2>
+      </div>
+      <div class="role">
+        <div class="row">
+          <div>
+            <h3>Kies het juiste verpakkingsformaat</h3>
+            <p>Jij zorgt ervoor dat elke bestelling in het juiste formaat wordt verpakt. Zo vermijden we overbodig verpakkingsmateriaal en verminderen we afval.</p>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 150" role="img" aria-labelledby="f1">
+              <title id="f1">Links een te grote doos met veel lege ruimte en opvulmateriaal, rechts een doos op maat.</title>
+              <g font-family="Inter,sans-serif" font-size="12" fill="currentColor">
+                <rect x="14" y="20" width="150" height="96" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <g fill="currentColor" fill-opacity=".14"><circle cx="30" cy="100" r="7"/><circle cx="46" cy="104" r="7"/><circle cx="34" cy="86" r="7"/><circle cx="148" cy="100" r="7"/><circle cx="132" cy="104" r="7"/><circle cx="146" cy="84" r="7"/><circle cx="60" cy="40" r="7"/><circle cx="120" cy="38" r="7"/></g>
+                <rect x="60" y="68" width="58" height="40" rx="2" fill="#cda97a"/>
+                <text x="14" y="138" fill-opacity=".75">Te groot</text>
+                <rect x="206" y="58" width="72" height="54" fill="none" stroke="#1d3bb8" stroke-width="2"/>
+                <rect x="213" y="65" width="58" height="40" rx="2" fill="#cda97a"/>
+                <text x="206" y="138" font-weight="600">Op maat</text>
+              </g>
+            </svg>
+            <figcaption>Hetzelfde artikel, minder karton en geen opvulling nodig.</figcaption>
+          </figure>
+        </div>
+        <div class="row">
+          <div>
+            <h3>Sorteer afval, te allen tijde</h3>
+            <p>Afval wordt door iedereen gesorteerd, op elk moment. Dat geldt voor elke medewerker, op elke werkplek.</p>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 150" role="img" aria-labelledby="f2">
+              <title id="f2">Drie afvalbakken naast elkaar voor gesorteerd afval.</title>
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M40 40h64l-6 84H46z"/><path d="M34 34h76"/><path d="M62 28h20"/>
+                <path d="M128 40h64l-6 84h-52z"/><path d="M122 34h76"/><path d="M150 28h20"/>
+                <path d="M216 40h64l-6 84h-52z"/><path d="M210 34h76"/><path d="M238 28h20"/>
+              </g>
+              <rect x="52" y="64" width="40" height="30" fill="#cda97a"/>
+              <path d="M150 62c6 0 10 4 10 10v22h-20V72c0-6 4-10 10-10z" fill="#1d3bb8" fill-opacity=".85"/>
+              <circle cx="248" cy="80" r="14" fill="currentColor" fill-opacity=".2"/>
+            </svg>
+            <figcaption>Afval sorteren hoort bij elke verzending.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band goal" id="doel" aria-labelledby="h-doel">
+    <div class="wrap">
+      <div>
+        <span class="k">Doel</span>
+        <h2 id="h-doel">Onze ecologische voetafdruk verkleinen</h2>
+      </div>
+      <div>
+        <p>Dat is ons hoofddoel. We bereiken het door afval te vermijden, en zo bij te dragen aan een duurzamere wereld.</p>
+        <p>Dit kunnen we realiseren dankzij de inzet van al onze hardwerkende medewerkers.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="band">
+    <div class="wrap">
+      <span>Nova Fashion · Intern verpakkingsbeleid</span>
+      <span>Van kracht vanaf volgend kwartaal</span>
+      <span class="note">Schoolproject. Nova Fashion is een fictief bedrijf.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
