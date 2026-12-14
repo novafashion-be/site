@@ -28,13 +28,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   <p class="k">Foutcode 404</p>
   <h1>Deze pagina bestaat niet</h1>
   <p>Misschien is de link verouderd of zit er een typfout in het adres. Ga terug naar de pagina over het duurzame verpakkingsbeleid.</p>
-  <a id="home" href="./">Naar de startpagina</a>
+  <a id="home" href="/site/">Naar de startpagina</a>
 </main>
-<script>
-{ // GitHub Pages toont 404.html op elk ontbrekend pad: verwijs naar de map van de site (eerste padsegment bij een projectsite).
-  const a=document.getElementById('home');const seg=location.pathname.split('/').filter(Boolean);
-  if(location.hostname.endsWith('github.io')&&seg.length)a.href='/'+seg[0]+'/';
-}
-</script>
 </body>
 </html>
